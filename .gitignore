@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+obsidian_vault/.faiss_index*
+obsidian_vault/.obsidian/
+logs/
+*.log
+
+# Environment
+.env
+
+# Model files (if any downloaded locally)
+models/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
