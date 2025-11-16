@@ -1,0 +1,17 @@
+# MirrorDNA Playground - Voice I/O Dependencies
+# Optional voice input/output features
+
+# First install core dependencies
+-r requirements.txt
+
+# Voice Recognition & TTS
+SpeechRecognition>=3.10.0
+pyttsx3>=2.90
+
+# Audio I/O (platform-specific)
+# On macOS: Should work out of the box
+# On Linux: sudo apt-get install portaudio19-dev python3-pyaudio
+# On Windows: Download PyAudio wheel from https://www.lfd.uci.edu/~gohlke/pythonlibs/
+pyaudio>=0.2.13
+
+# Note: If pyaudio installation fails, you can use the app without voice features

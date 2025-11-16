@@ -4,10 +4,32 @@ __pycache__/
 *$py.class
 *.so
 .Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
 venv/
 env/
 ENV/
-.venv
+.venv/
+env.bak/
+venv.bak/
+virtualenv/
 
 # IDE
 .vscode/
@@ -15,10 +37,38 @@ ENV/
 *.swp
 *.swo
 *~
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
 
 # OS
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
+Desktop.ini
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+coverage.xml
+*.cover
+.cache
+nosetests.xml
+test-results/
+.mypy_cache/
+.dmypy.json
+dmypy.json
 
 # Project specific
 obsidian_vault/.faiss_index*
@@ -28,11 +78,76 @@ logs/
 
 # Environment
 .env
+.env.local
+.env.*.local
+.env.development
+.env.test
+.env.production
+
+# Secrets (extra safety)
+secrets/
+*.pem
+*.key
+*.cert
+credentials.json
+service-account.json
 
 # Model files (if any downloaded locally)
 models/
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
 
 # Temporary files
 tmp/
 temp/
 *.tmp
+*.temp
+*.bak
+*.backup
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Documentation builds
+docs/_build/
+site/
+
+# macOS
+.AppleDouble
+.LSOverride
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# poetry
+poetry.lock
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath
+*.sage.py
+
+# Spyder
+.spyderproject
+.spyproject
+
+# Rope
+.ropeproject
+
+# mkdocs
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json

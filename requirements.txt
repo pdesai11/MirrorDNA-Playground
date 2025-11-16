@@ -1,33 +1,27 @@
+# MirrorDNA Playground - Core Dependencies
+# Minimal install (~200MB) for basic functionality and mock mode
+
 # Core LLM Integration
 openai>=1.12.0  # For LM Studio API compatibility
-
-# RAG & Semantic Search
-faiss-cpu==1.7.4
-sentence-transformers>=2.2.2
-langchain>=0.1.0
-langchain-community>=0.0.20
-
-# Vector Storage & Embeddings
-numpy>=1.24.0
-torch>=2.0.0
-
-# Voice I/O
-SpeechRecognition>=3.10.0
-pyttsx3>=2.90
-pyaudio>=0.2.13
 
 # UI
 gradio>=4.0.0
 
-# Obsidian/Markdown Processing
+# Configuration & Environment
+python-dotenv>=1.0.0
+pyyaml>=6.0
+
+# Markdown Processing (for RAG)
 markdown>=3.4.0
 frontmatter>=1.0.0
-python-dotenv>=1.0.0
 
 # Continuity & Hashing
 cryptography>=41.0.0
 
 # Utilities
 python-dateutil>=2.8.2
-pyyaml>=6.0
 requests>=2.31.0
+numpy>=1.24.0
+
+# Note: For full RAG features, install requirements-full.txt
+# For development tools, install requirements-dev.txt

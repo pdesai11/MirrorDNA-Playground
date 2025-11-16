@@ -1,0 +1,28 @@
+# MirrorDNA Playground - Full Dependencies
+# Complete install (~2GB) with all features including RAG and voice I/O
+
+# First install core dependencies
+-r requirements.txt
+
+# RAG & Semantic Search
+faiss-cpu==1.7.4
+sentence-transformers>=2.2.2
+langchain>=0.1.0
+langchain-community>=0.0.20
+
+# PyTorch (required for sentence-transformers and embeddings)
+# Note: This is ~1.5GB download
+torch>=2.0.0
+torchvision>=0.15.0
+torchaudio>=2.0.0
+
+# Voice I/O (optional)
+# Uncomment if you need voice features
+# SpeechRecognition>=3.10.0
+# pyttsx3>=2.90
+# pyaudio>=0.2.13  # May require system dependencies
+
+# Note: Voice I/O has platform-specific dependencies
+# macOS: No additional deps needed
+# Linux: sudo apt-get install portaudio19-dev python3-pyaudio
+# Windows: Download PyAudio wheel separately

@@ -3,6 +3,7 @@ LM Studio API Client for Llama 3.1 8B
 Offline-sovereign LLM integration
 """
 
+import os
 import requests
 from typing import Optional, Dict, Any, List
 import json
@@ -127,9 +128,49 @@ class LMStudioClient:
 # Singleton instance
 _client_instance = None
 
-def get_llm_client() -> LMStudioClient:
-    """Get or create singleton LM Studio client."""
+def get_llm_client(force_mock: bool = False):
+    """
+    Get or create singleton LM Studio client.
+
+    Args:
+        force_mock: Force mock mode regardless of environment
+
+    Returns:
+        LMStudioClient or MockLMStudioClient instance
+
+    Environment Variables:
+        LM_STUDIO_MOCK_MODE: Set to 'true' to use mock client
+        LM_STUDIO_URL: Override default LM Studio URL
+        LM_STUDIO_MODEL: Override default model name
+    """
     global _client_instance
+
     if _client_instance is None:
-        _client_instance = LMStudioClient()
+        # Check if mock mode is enabled
+        mock_mode = force_mock or os.getenv('LM_STUDIO_MOCK_MODE', 'false').lower() == 'true'
+
+        if mock_mode:
+            from src.core.mock_llm_client import create_mock_client
+            _client_instance = create_mock_client(
+                base_url=os.getenv('LM_STUDIO_URL', 'http://localhost:1234/v1'),
+                model=os.getenv('LM_STUDIO_MODEL', 'mock-llama-3.1-8b')
+            )
+            print("🔧 Mock mode enabled - using mock LLM client")
+        else:
+            # Try to connect to LM Studio
+            client = LMStudioClient(
+                base_url=os.getenv('LM_STUDIO_URL', 'http://localhost:1234/v1'),
+                model=os.getenv('LM_STUDIO_MODEL', 'llama-3.1-8b')
+            )
+
+            if not client.check_connection():
+                print("⚠️  Warning: Cannot connect to LM Studio")
+                print("   Falling back to mock mode")
+                print("   Start LM Studio or set LM_STUDIO_MOCK_MODE=true")
+                from src.core.mock_llm_client import create_mock_client
+                _client_instance = create_mock_client()
+            else:
+                _client_instance = client
+                print("✓ Connected to LM Studio")
+
     return _client_instance
